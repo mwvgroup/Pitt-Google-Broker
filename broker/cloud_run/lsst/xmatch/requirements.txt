@@ -6,6 +6,8 @@
 google-cloud-logging
 pittgoogle-client>=0.3.25
 astropy
+hats
+s3fs
 hpgeom
 pyarrow
 
