@@ -92,7 +92,7 @@ def _is_extragalactic_transient(alert_dict: dict) -> dict:
         candidate = dflc.loc[0]
 
         # include both encodings of a positive image subtraction (sci minus ref)
-        is_positive_sub = candidate["isdiffpos"] in ["t", 1]
+        is_positive_sub = candidate["isdiffpos"] in {"t", "1", 1}
         distpsnr1 = alert_dict["xmatch"]["distpsnr1"]
         sgscore1 = alert_dict["xmatch"]["sgscore1"]
         ssdistnr = alert_dict["xmatch"]["ssdistnr"]
@@ -102,11 +102,11 @@ def _is_extragalactic_transient(alert_dict: dict) -> dict:
         else:
             no_pointsource_counterpart = sgscore1 < 0.5
 
-        where_detected = dflc["isdiffpos"] == "t"
+        where_detected = dflc["isdiffpos"].isin(["t", "1", 1])
         if np.sum(where_detected) >= 2:
             detection_times = dflc.loc[where_detected, "jd"].values
-            dt = np.diff(detection_times)
-            not_moving = np.max(dt) >= (30 * u.minute).to(u.day).value
+            dt = np.ptp(detection_times)
+            not_moving = dt >= (30 * u.minute).to(u.day).value
         else:
             not_moving = False
 
